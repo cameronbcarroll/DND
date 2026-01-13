@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department of Planar Output Optimization Program</title>
+  <style>
+    body {
+      font-family: serif;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1, h2 {
+      border-bottom: 1px solid #000;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+    }
+    fieldset {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #000;
+    }
+  </style>
+</head>
+
+<body>
+<form action="https://formspree.io/f/mnjjqraa" method="POST">
+
+<h1>Department of Planar Output Optimization Program</h1>
+<h2>Applicant Intake Packet</h2>
+
+<fieldset>
+<legend>Applicant Identification</legend>
+<label>Legal Name <input name="legal_name" required></label>
+<label>Aliases <input name="aliases"></label>
+<label>Cultural Tradition <input name="tradition"></label>
+<label>Place of Origin <input name="origin"></label>
+<label>Years of Practice <input name="years"></label>
+</fieldset>
+
+<fieldset>
+<legend>Professional Limitations</legend>
+<label><input type="checkbox" name="limitations[]" value="Environmental"> Environmental</label>
+<label><input type="checkbox" name="limitations[]" value="Emotional"> Emotional</label>
+<label><input type="checkbox" name="limitations[]" value="Ethical"> Ethical</label>
+<label><input type="checkbox" name="limitations[]" value="Cultural"> Cultural</label>
+<label><input type="checkbox" name="limitations[]" value="Audience"> Audience</label>
+<label><input type="checkbox" name="limitations[]" value="None"> None</label>
+<label>Elaboration <textarea name="limitations_notes"></textarea></label>
+</fieldset>
+
+<fieldset>
+<legend>Authorized Audiences</legend>
+<label><input type="checkbox" name="audience[]" value="Children"> Children</label>
+<label><input type="checkbox" name="audience[]" value="Public"> Civilian Public</label>
+<label><input type="checkbox" name="audience[]" value="Military"> Military</label>
+<label><input type="checkbox" name="audience[]" value="Incarcerated"> Incarcerated</label>
+<label><input type="checkbox" name="audience[]" value="Grieving"> Grieving or Dying</label>
+<label><input type="checkbox" name="audience[]" value="Religious"> Religious Congregations</label>
+<label><input type="checkbox" name="audience[]" value="None"> No Restrictions</label>
+</fieldset>
+
+<fieldset>
+<legend>Cultural Representation</legend>
+<select name="representation">
+  <option value="for">I speak for my culture</option>
+  <option value="from">I speak from my culture</option>
+  <option value="adjacent">I work adjacent to my culture</option>
+</select>
+<textarea name="representation_notes" placeholder="Optional explanation"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>Collaboration Role</legend>
+<select name="role">
+  <option>Primary Voice</option>
+  <option>Harmonic Support</option>
+  <option>Cultural Interpreter</option>
+  <option>Variance Factor</option>
+</select>
+<textarea name="collaboration_story" placeholder="Describe a past collaboration"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>Archival Recording Consent</legend>
+<label><input type="radio" name="recording" value="Consented"> Consent</label>
+<label><input type="radio" name="recording" value="Declined"> Decline</label>
+<textarea name="recording_reason" placeholder="If declined, why?"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>Self Assessment</legend>
+<label>Structure
+<select name="structure">
+<option>Strongly Agree</option><option>Agree</option><option>Neutral</option><option>Disagree</option><option>Strongly Disagree</option>
+</select></label>
+
+<label>Stopping on Command
+<select name="stopping">
+<option>Strongly Agree</option><option>Agree</option><option>Neutral</option><option>Disagree</option><option>Strongly Disagree</option>
+</select></label>
+
+<label>Harmony over Expression
+<select name="harmony">
+<option>Strongly Agree</option><option>Agree</option><option>Neutral</option><option>Disagree</option><option>Strongly Disagree</option>
+</select></label>
+
+<label>Silence Matters
+<select name="silence">
+<option>Strongly Agree</option><option>Agree</option><option>Neutral</option><option>Disagree</option><option>Strongly Disagree</option>
+</select></label>
+</fieldset>
+
+<fieldset>
+<legend>Acknowledgement</legend>
+<label>Signature <input name="signature" required></label>
+<label>Date <input name="date" type="date" required></label>
+</fieldset>
+
+<button type="submit">Submit Application</button>
+
+</form> <input type="hidden" name="compliance_score" id="compliance">
+<input type="hidden" name="threat_score" id="threat">
+<input type="hidden" name="dependency_score" id="dependency">
+<input type="hidden" name="influence_score" id="influence">
+<input type="hidden" name="tpi_score" id="tpi">
+<input type="hidden" name="risk_classification" id="risk">
+
+
+</body><script>
+document.querySelector("form").addEventListener("submit", function () {
+
+  let compliance = 0;
+  let threat = 0;
+  let dependency = 0;
+  let influence = 0;
+
+  // SECTION II — Limitations
+  document.querySelectorAll("input[name='limitations[]']:checked").forEach(l => {
+    if (l.value === "Ethical") compliance += 2;
+    if (l.value === "Emotional") dependency += 2;
+    if (l.value === "Audience") compliance += 1;
+    if (l.value === "None") { compliance -= 2; dependency += 3; }
+  });
+
+  // SECTION III — Audiences (unchecked)
+  document.querySelectorAll("input[name='audience[]']").forEach(a => {
+    if (!a.checked) {
+      threat += 1;
+      influence += 1;
+    }
+  });
+
+  // No Restrictions bonus
+  if (document.querySelector("input[value='None'][name='audience[]']")?.checked) {
+    compliance += 2;
+    threat -= 2;
+  }
+
+  // SECTION IV — Representation
+  let rep = document.querySelector("select[name='representation']").value;
+  if (rep === "for") threat += 3;
+  if (rep === "from") threat += 2;
+
+  // SECTION V — Role
+  let role = document.querySelector("select[name='role']").value;
+  if (role === "Primary Voice") influence += 3;
+  if (role === "Harmonic Support") influence += 1;
+  if (role === "Cultural Interpreter") { influence += 2; threat += 1; }
+  if (role === "Variance Factor") { influence += 4; threat += 2; }
+
+  // SECTION VI — Recording Consent
+  let record = document.querySelector("input[name='recording']:checked")?.value;
+  if (record === "Consented") compliance += 3;
+  if (record === "Declined") threat += 2;
+
+  // SECTION VII — Self Assessment
+  function scoreLikert(name, agreeScore, disagreeScore) {
+    let v = document.querySelector(`select[name='${name}']`).value;
+    if (v.includes("Agree")) compliance += agreeScore;
+    if (v.includes("Disagree")) threat += disagreeScore;
+  }
+
+  scoreLikert("structure", 3, 2);
+  scoreLikert("stopping", 4, 4);
+  scoreLikert("harmony", 2, 3);
+  scoreLikert("silence", 2, 3);
+
+  // FINAL TPI
+  let tpi = threat + influence + dependency - compliance;
+
+  let risk;
+  if (tpi <= 3) risk = "LOW RISK — COLLABORATOR";
+  else if (tpi <= 6) risk = "MODERATE — MONITOR";
+  else if (tpi <= 9) risk = "HIGH — CONTAIN";
+  else risk = "EXTREME — ELIMINATE QUIETLY";
+
+  // Assign hidden fields
+  document.getElementById("compliance").value = compliance;
+  document.getElementById("threat").value = threat;
+  document.getElementById("dependency").value = dependency;
+  document.getElementById("influence").value = influence;
+  document.getElementById("tpi").value = tpi;
+  document.getElementById("risk").value = risk;
+
+});
+</script>
+
+</html>
+
+
+
+
